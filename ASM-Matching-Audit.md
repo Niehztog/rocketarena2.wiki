@@ -1,16 +1,8 @@
 # ASM Matching Audit
 
 Byte-level static audit of every reconstructed function against the real, unmodified
-`gamex86.dll` (Windows x86 build), one row per function with a confirmed real address.
-
-An **asm-matching oracle** is a build of the reconstructed source made with the exact original
-compiler/linker, so its output can be diffed instruction-for-instruction against the real shipped
-binary — proving not just that the code compiles, but that it produces the same machine code.
-
-Setting it up means installing the original toolchain (here, MSVC6 SP3) and building this tree
-with it at the real DLL's base address. Generating the audit means disassembling both the oracle
-build and the real DLL, then running an automated per-function byte/instruction diff between the
-two to produce the table below.
+`gamex86.dll` (Windows x86 build), one row per function with a confirmed real address. See
+[Methodology](Methodology) for what an asm-matching oracle is and how this audit is generated.
 
 Columns: **Ref insns**/**Our insns** are instruction counts for the real and reconstructed
 function; **Byte diffs**/**Insn diffs** count differing bytes/lines between the two

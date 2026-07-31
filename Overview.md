@@ -55,17 +55,13 @@ what you download before running a 25-year-old installer or server binary.
 RA2's source was never released — the shipped `readme.txt` says so explicitly, and no release
 ever followed. This repository is a **source reconstruction**: it rebuilds RA2 on top of the
 real, official vanilla Quake 2 3.20 "game" SDK (the actual id Software source, not a
-from-scratch guess at it), aiming to reproduce the original's real function names, file layout,
-and struct layouts wherever the evidence supports it — and to flag plainly where it doesn't.
+from-scratch guess at it), recovering the original's real function names, file layout, and
+struct layouts wherever the evidence supports it — and flagging plainly where it doesn't.
 
-It is **not** a byte-exact decompilation. Comments and most local variable names are simply
-gone from a compiled binary and had to be reinvented; nothing about them is claimed as
-"recovered." What *is* claimed as recovered — real names, real file boundaries, real struct
-layouts — is claimed because a specific piece of evidence (debug info, an unstripped symbol
-table, a disassembly match) supports it, not because it seemed plausible. See
-[Methodology](Methodology) for how that evidence is gathered and weighed, and
-[Principles](Principles) for the philosophy behind treating "plausible" and "confirmed" as
-different things.
+It is **not** a byte-exact decompilation: comments and most local variable names are simply gone
+from a compiled binary and had to be reinvented, so nothing about *them* is claimed as
+recovered. See [Methodology](Methodology) for what evidence a claim needs, and
+[Principles](Principles) for the standard every claim is held to.
 
 ## Shape of the tree
 

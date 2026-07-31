@@ -7,39 +7,24 @@ answer to "Rocket Arena 2's source was never released": rather than reconstructi
 gameplay. The two projects are complementary, not competing — this page compares them plainly,
 not to rank one over the other.
 
-## At a glance
+## Comparison
 
-| | This project (rocketarena2) | openra2 |
+| Aspect | This project | openra2 |
 |---|---|---|
-| Approach | Reconstruction of the real 1999 source, via disassembly/evidence | Fresh reimplementation, inspired by RA2's behavior |
-| License / authorship | David Wright's original 1998–99 code (recovered) | GPLv3, Joe Reid / Packetflinger.com, 2016–17 onward |
-| Base | Real vanilla Quake 2 3.20 SDK, as originally shipped | Vanilla Quake 2 3.20 SDK + Q2PRO's reference game-side extensions |
-| Verification method | Byte-level diff against the real original binary | N/A — no original binary to diff against by design |
-| Platforms (original build era) | Reconstructs builds that once existed for Linux, Windows, IRIX, Solaris, DEC Alpha | Linux and Windows only, 32- and 64-bit |
-| Build system | `make` (native) + MinGW cross-compile | `make` (native/MinGW) or Visual Studio 2019, git-derived version stamping |
-| Source size (root `.c`/`.h`) | ~46 files / ~33,600 lines | ~36 files / ~30,600 lines |
-
-## Feature-by-feature
-
-| Feature | This project (rocketarena2) | openra2 |
-|---|---|---|
+| Approach | Recovered original source, byte-verified against the real binary | Fresh reimplementation inspired by RA2's behavior |
+| Code origin | David Wright's original 1998–99 code | GPLv3, Packetflinger.com, 2016– |
+| Teams per arena | Fixed at 2 (Red/Blue) | 2–5, configurable |
 | Arenas per map | As many as the map defines | Up to 9 |
-| Teams per arena | Fixed at 2 (Red/Blue) — confirmed hardcoded in the original | 2–5, configurable |
-| Players per team | Configurable | Configurable, up to 10 |
-| Round/match system | Best-of-N rounds, countdown-gated | Dedicated round/clock state machine (countdowns, timeouts, intermissions) |
-| Join queue ("get in line") | Yes — original RA2 mechanic | Not identified as a distinct mechanic |
-| Pickup (Clan-Arena-style) teams | Yes | Not identified as a distinct mode |
-| Offhand grapple hook | Yes, optional per arena | Not present |
-| Observer modes | Normal, FreeFlying, TrackCam (controllable chase view), EyeCam (first-person as the tracked player) | Chase-cam implementation (`g_chase.c`) with similar target-cycling controls |
-| In-arena voting | Yes (settings changes, proposal + vote) | Yes — broader scope (server-wide kick/mute/map votes as well as arena settings), built on Q2PRO's vote framework |
-| Admin system | Password (`admincode`) gated; server admin + per-arena admin (lock, competition mode) | Password-gated; adds persistent IP ban/filter list, kick/mute/ban with durations |
-| Scoring | Kills by default; optional damage-based scoring (added in the original's final version) | Damage-based scoring by default (author's stated design choice) |
-| Stats tracking | Online, via a GameSpy stats service (long offline; fails gracefully) | Local, via an optional SQLite database (accuracy, weapon frags, pickups, highscores) |
-| Map rotation | Configured list, own rotation logic | No dedicated rotation subsystem identified — map changes go through voting/admin |
-| Menu system | Split generic engine (`menu.c`) + RA2-specific menus (`ra2menus.c`) | Single consolidated menu module |
-| Team-captain tools (pick/kick own teammate, ready-up) | Not present in the original | Present (`pickplayer`, `kickplayer`, `readyteam`, `teamskin`) |
-| Monster AI / saved games / turrets | Present but unreachable — inherited from the full Quake 2 SDK this reconstructs, dead code in the original too | Removed entirely — a purpose-built multiplayer-only mod |
-| IPv6 / variable-FPS / modern protocol extensions | Not applicable — faithful to 1999 | Present, via Q2PRO's extensions |
+| Join queue / pickup teams | Both present | Neither identified as a distinct mode |
+| Grapple hook | Yes, optional per arena | No |
+| Observer/spectator modes | 4, including a controllable trackcam and eyecam | Chase-cam with target cycling |
+| Voting scope | Arena settings | Arena settings, plus server-wide kick/mute/map votes |
+| Admin tools | Lock arena, competition mode | Persistent IP ban/filter list |
+| Scoring | Kills by default; damage-based optional (native to 2.250) | Damage-based by default |
+| Stats tracking | GameSpy service (long offline) | Local SQLite database (optional) |
+| Team-captain tools | Not present | Pick/kick teammates, ready-up |
+| Legacy single-player code | Present, unreachable | Removed entirely |
+| Networking | Faithful to 1999 | 64-bit native, IPv6, Q2PRO protocol extensions |
 
 ## Worth noting
 
