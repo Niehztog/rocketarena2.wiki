@@ -1,1 +1,26 @@
-Welcome to the rocketarena2 wiki!
+# Rocket Arena 2 — Source Reconstruction
+
+Rocket Arena 2 (RA2) was a hugely popular round-based arena mod for Quake 2 — and its source
+code was never released. This project reconstructs that source, on top of the real, official
+vanilla Quake 2 3.20 SDK, by reverse-engineering the mod's own shipped binaries: real function
+names, real file layout, and real struct layouts, recovered wherever the evidence supports it
+and flagged plainly where it doesn't.
+
+**New here? Start with the [Index](Index) for the full page map, or jump straight to the
+[Overview](Overview) for what RA2 is and what this project does.**
+
+## Shortcuts
+
+- **[Overview](Overview)** — what Rocket Arena 2 is, its design goals and game style, and what
+  this reconstruction covers.
+- **[History](History)** — how RA2 was built and released, and why this project reconstructs
+  rather than reimplements it.
+- **[Methodology](Methodology)** — what evidence a reconstruction like this can actually be
+  built from, and how it's weighed.
+- **[Principles](Principles)** — the standards this project holds itself to.
+- **[Configuration & Command Reference](Configuration-and-Command-Reference)** — every server
+  cvar, `arena.cfg` option, and console command, with what it actually does.
+- **[Feature Comparison: This Project vs. openra2](Feature-Comparison-OpenRA2)** — how this
+  reconstruction compares to the sibling project that reimplements RA2 from scratch.
+- **[ASM Matching Audit](ASM-Matching-Audit)** — the full function-by-function verification
+  results against the real original binary.
