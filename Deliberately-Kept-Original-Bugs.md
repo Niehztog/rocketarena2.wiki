@@ -7,6 +7,63 @@ than quietly corrected. None of it is a defect in the reconstruction; each one i
 just a curiosity) in Rocket Arena 2 itself. Each entry cites the function and file it lives in,
 as a pointer for anyone who wants to look it up — not a code listing.
 
+The first section below is different in kind from the rest of the page: genuine security
+vulnerabilities rather than cosmetic quirks. See [README](https://github.com/Niehztog/rocketarena2#security)
+for the project's overall stance on running this against untrusted clients.
+
+## Security vulnerabilities
+
+These are real memory-safety and input-validation defects, reachable from network input, present
+in the actual shipped binary and preserved here rather than patched — not something introduced by
+the reconstruction. Scope note: this covers only the game DLL this project reconstructs, not the
+separate Quake 2 engine/network layer a server runs it under.
+
+### Stack and heap buffer overflows
+
+- **A player's chosen "skin" name can overflow a 256-byte stack buffer, every server frame.** The
+  per-frame stats/HUD update builds an icon lookup name with a raw, unbounded `sprintf` of the
+  client's own userinfo "skin" value — up to roughly 500 bytes of attacker content into a 256-byte
+  buffer, repeating ten times a second for as long as the client stays connected. No special setup
+  needed beyond connecting and setting a long "skin" value. *(`p_hud.c:772`, `G_SetStats`)*
+- **The same userinfo-handling code can also overflow its own 512-byte buffer, by a smaller
+  amount.** A specific skin-value pattern (containing `/nullxxx`) removes and re-adds the
+  userinfo's "skin" key with an unbounded `strcat`, without re-checking the buffer's total length
+  first — unlike its own sibling function, which does.
+  *(`p_client.c:1411`, `ClientUserinfoChanged`; `arena.c:957`/`968`/`979`/`990`, `setteamskin`)*
+- **A crafted reply from the (long-defunct) GameSpy stats service can write one byte past two
+  different stack buffers.** Both places that read a challenge/session reply null-terminate at
+  exactly the byte count received, without checking that count against the buffer size — and a
+  socket read can legitimately return exactly that size.
+  *(`gstats.c:158`, `InitStatsConnection`; `gstats.c:494`, `SendChallengeResponse`)*
+- **A corrupted local stats retry-cache file can cause a heap overflow.** The routine that replays
+  previously-failed stat uploads reads a 4-byte length directly from the file with no sanity
+  check, then uses it for both an allocation size and a read count — a crafted negative value
+  makes the allocation tiny while the read count wraps to a huge unsigned number. Needs local
+  write access to the cache file, not pure network reach. *(`gstats.c:524`, `CheckDiskFile`)*
+- **A large number of simultaneously-connected teams with colliding names can overflow a 100-byte
+  allocation.** New-team naming resolves collisions by repeatedly appending `!` with no cap
+  relative to the allocation size — real, but needs on the order of 90+ concurrently-held
+  colliding team names first. *(`ra2menus.c:326`, `menuNewTeam`)*
+
+### Format-string vulnerabilities
+
+Three separate places forward a string built, in part, from a player's own name directly as the
+*format* argument to a printf-family function rather than as a `%s` value — so a name containing
+`%n`/`%s`/`%x` gets interpreted as format specifiers with no corresponding arguments supplied:
+
+- **Every round's win announcement**, broadcast to the whole arena unconditionally at the end of
+  any match. *(`arena.c:1251`, `show_stringc`; `arena.c:1266`, `show_string`; built and triggered
+  at `arena.c:1983`, `arena_think`)*
+- **Vote-proposal notices**, shown to any recipient not currently viewing a menu.
+  *(`ra2menus.c:1053`, `menu_centerprint`)*
+- **The death-log line**, written whenever a server has the (default) `logfile 2` setting
+  enabled — reachable just by killing someone or dying, no non-default server configuration
+  needed. *(`gslog.c:199`, `GSdodeathlog`, reached from `gslog.c:206`, `GSLogDeath`)*
+
+All three: at minimum a reliable remote crash. A `%n` sequence is the classic arbitrary-write
+primitive, though turning that into full code execution would need further work against
+exploit mitigations the original 1999 toolchain didn't have.
+
 ## Things a long play session might actually surface
 
 - **Queuing up in a busy arena can get you stuck.** When a round ends, the code that walks the
