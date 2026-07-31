@@ -45,11 +45,12 @@ official foundation to build on and diff against, rather than starting from noth
 Two other projects in the same workspace are worth knowing about, because it's easy to conflate
 them with this one:
 
-- **openra2** is a sibling project, but it takes the *other* path: an independently-written,
-  from-scratch reimplementation of RA2, with original code inspired by the mod's observed
-  behavior rather than an attempt to recover its actual source. See
-  [Feature Comparison: This Project vs. openra2](Feature-Comparison-OpenRA2) for how the two
-  compare in practice.
-- **gladiator-bot-restored** is an unrelated mod (a Quake 2 bot library) reconstructed by the
-  same author using the same methodology — the byte-level, disassembly-verified matching
-  approach used here was established on that project first and carried over.
+- **[openra2](https://github.com/packetflinger/openra2)** is a sibling project, but it takes the
+  *other* path: an independently-written, from-scratch reimplementation of RA2, with original
+  code inspired by the mod's observed behavior rather than an attempt to recover its actual
+  source. See [Feature Comparison: This Project vs. openra2](Feature-Comparison-OpenRA2) for how
+  the two compare in practice.
+- **[gladiator-bot-restored](https://github.com/Niehztog/gladiator-bot-restored)** is an
+  unrelated mod (a Quake 2 bot library) reconstructed by the same author using the same
+  methodology — the byte-level, disassembly-verified matching approach used here was established
+  on that project first and carried over.

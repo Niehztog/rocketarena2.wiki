@@ -34,6 +34,22 @@ eyes), an in-arena voting system for proposing settings changes, and an admin sy
 operators. See the [Configuration & Command Reference](Configuration-and-Command-Reference) page
 for the full mechanical detail.
 
+## Getting the original files
+
+RA2's official site and master-server infrastructure are long gone, but the actual 1999
+client/server files — the same v2.50/2.250 release this project reconstructs — are still
+findable:
+
+- **Direct download**: [rocketarena.de](https://www.rocketarena.de/index.php/dateien/rocket-arena-2)
+  hosts the original client (`ra2250cl.exe`, ~42 MB) and server (`ra2250sv.zip`) archives.
+- **GitHub-hosted preservation**:
+  [QuakeMods/rocket-arena-2-data](https://github.com/QuakeMods/rocket-arena-2-data) packages the
+  game data itself, and [packetflinger/ra2](https://github.com/packetflinger/ra2) archives an
+  earlier v2.21 copy.
+
+These are third-party archives, not maintained by anyone connected to this project — verify
+what you download before running a 25-year-old installer or server binary.
+
 ## What this repository is
 
 RA2's source was never released — the shipped `readme.txt` says so explicitly, and no release
