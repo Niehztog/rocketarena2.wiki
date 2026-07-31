@@ -18,8 +18,12 @@ and flagged plainly where it doesn't.
 - **[Methodology](Methodology)** — what evidence a reconstruction like this can actually be
   built from, and how it's weighed.
 - **[Principles](Principles)** — the standards this project holds itself to.
+- **[Deliberately-Kept Original Bugs](Deliberately-Kept-Original-Bugs)** — confirmed original
+  quirks and bugs, preserved on purpose rather than "fixed."
 - **[Configuration & Command Reference](Configuration-and-Command-Reference)** — every server
   cvar, `arena.cfg` option, and console command, with what it actually does.
+- **[Building & Running This Project](Building-and-Running)** — how to build the game DLL and
+  drop it into a Quake 2 install.
 - **[Feature Comparison: This Project vs. openra2](Feature-Comparison-OpenRA2)** — how this
   reconstruction compares to the sibling project that reimplements RA2 from scratch.
 - **[ASM Matching Audit](ASM-Matching-Audit)** — the full function-by-function verification

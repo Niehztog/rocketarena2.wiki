@@ -11,12 +11,16 @@
 - **[Principles](Principles)** — The standards this project holds its own claims to: evidence
   over invention, verifying rather than assuming, and preserving the original rather than
   improving it.
+- **[Deliberately-Kept Original Bugs](Deliberately-Kept-Original-Bugs)** — Principles' "preserve
+  the original" rule, made concrete: confirmed bugs and curiosities kept on purpose.
 
 ## Reference
 
 - **[Configuration & Command Reference](Configuration-and-Command-Reference)** — Every server
   cvar, every `arena.cfg` option (with its real default), and every client console command,
   with a plain description of what each does.
+- **[Building & Running This Project](Building-and-Running)** — Build requirements, the six
+  build targets, and how to run the result against a real Quake 2 install.
 
 ## Verification
 
