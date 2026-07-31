@@ -12,7 +12,8 @@
   over invention, verifying rather than assuming, and preserving the original rather than
   improving it.
 - **[Deliberately-Kept Original Bugs](Deliberately-Kept-Original-Bugs)** — Principles' "preserve
-  the original" rule, made concrete: confirmed bugs and curiosities kept on purpose.
+  the original" rule, made concrete: confirmed bugs and curiosities kept on purpose, including a
+  verified security-vulnerabilities section.
 
 ## Reference
 
