@@ -4,6 +4,12 @@ Byte-level static audit of every reconstructed function against the real, unmodi
 `gamex86.dll` (Windows x86 build), one row per function with a confirmed real address. See
 [Methodology](Methodology) for what an asm-matching oracle is and how this audit is generated.
 
+This is one of **two independent oracles**. This page covers the Windows build, verified with
+the real 1999 Visual C++ 6.0 compiler and linker. The Linux build has its own, completely
+separate oracle, verified with the real Red Hat Linux 5.2 / GCC 2.7.2.3 toolchain — see
+[ASM Matching Audit — GCC 2.7.2.3](ASM-Matching-Audit-GCC272) for that one, including how often
+the two agree.
+
 Columns: **Ref insns**/**Our insns** are instruction counts for the real and reconstructed
 function; **Byte diffs**/**Insn diffs** count differing bytes/lines between the two
 address-masked disassemblies; **Status** is `MATCH` (byte-identical), `INSN_MATCH`
@@ -16,11 +22,14 @@ what's behind each non-`MATCH` row below (bolded).
 
 | Status | Count |
 |---|---:|
-| MATCH | 722 |
-| INSN_COUNT_MATCH | 6 |
-| OUR-14 | 1 |
-| OUR+3 | 1 |
+| MATCH | 724 |
+| INSN_COUNT_MATCH | 4 |
+| OUR-4 | 1 |
+| OUR-22 | 1 |
 | **Total** | **730** |
+
+**724 of 730** functions with a confirmed real address are now byte-identical, up from 722 at
+the last update. Total insn diffs across the 6 remaining non-`MATCH` rows: **354**.
 
 ## Full table
 
@@ -42,7 +51,7 @@ what's behind each non-`MATCH` row below (bolded).
 | 0x20001c20 | `track_SetStats` | 31 | 31 | 0 | 0 | MATCH |
 | 0x20001c80 | `eyecam_think` | 114 | 114 | 0 | 0 | MATCH |
 | 0x20001e10 | `track_think` | 198 | 198 | 0 | 0 | MATCH |
-| 0x200020d0 | **`track_change`** | 119 | 119 | 79 | 22 | **INSN_COUNT_MATCH** |
+| 0x200020d0 | `track_change` | 119 | 119 | 0 | 0 | MATCH |
 | 0x20002260 | `track_next` | 6 | 6 | 0 | 0 | MATCH |
 | 0x20002270 | `track_prev` | 6 | 6 | 0 | 0 | MATCH |
 | 0x20002280 | `SetObserverMode` | 166 | 166 | 0 | 0 | MATCH |
@@ -71,7 +80,7 @@ what's behind each non-`MATCH` row below (bolded).
 | 0x20003fe0 | `start_voting` | 98 | 98 | 0 | 0 | MATCH |
 | 0x20004140 | `check_voting` | 108 | 108 | 0 | 0 | MATCH |
 | 0x200042b0 | `set_server_bucket_info` | 129 | 129 | 0 | 0 | MATCH |
-| 0x20004460 | **`arena_think`** | 476 | 479 | 431 | 116 | **OUR+3** |
+| 0x20004460 | **`arena_think`** | 476 | 472 | 347 | 140 | **OUR-4** |
 | 0x20004a70 | `multi_arena_think` | 25 | 25 | 0 | 0 | MATCH |
 | 0x20004ac0 | `arena_init` | 152 | 152 | 0 | 0 | MATCH |
 | 0x20004d10 | `SP_trigger_teleport` | 20 | 20 | 0 | 0 | MATCH |
@@ -505,7 +514,7 @@ what's behind each non-`MATCH` row below (bolded).
 | 0x2001ae50 | `bint` | 4 | 4 | 0 | 0 | MATCH |
 | 0x2001ae60 | `bfloat` | 6 | 6 | 0 | 0 | MATCH |
 | 0x2001ae80 | `DumpMap` | 71 | 71 | 0 | 0 | MATCH |
-| 0x2001af30 | `DoSet` | 53 | 53 | 0 | 0 | MATCH |
+| 0x2001af30 | **`DoSet`** | 53 | 53 | 16 | 7 | **INSN_COUNT_MATCH** |
 | 0x2001afc0 | `DoEscape` | 13 | 13 | 0 | 0 | MATCH |
 | 0x2001afe0 | `DoGet` | 10 | 10 | 0 | 0 | MATCH |
 | 0x2001b000 | `DoFind` | 14 | 14 | 0 | 0 | MATCH |
@@ -526,7 +535,7 @@ what's behind each non-`MATCH` row below (bolded).
 | 0x2001b520 | `GSLogStartup` | 16 | 16 | 0 | 0 | MATCH |
 | 0x2001b570 | `GSLogNewmap` | 19 | 19 | 0 | 0 | MATCH |
 | 0x2001b5c0 | `GSdodeathlog` | 16 | 16 | 0 | 0 | MATCH |
-| 0x2001b5f0 | **`GSLogDeath`** | 218 | 204 | 164 | 26 | **OUR-14** |
+| 0x2001b5f0 | **`GSLogDeath`** | 218 | 196 | 313 | 128 | **OUR-22** |
 | 0x2001b890 | `GSLogEnter` | 18 | 18 | 0 | 0 | MATCH |
 | 0x2001b8e0 | `GSLogExit` | 18 | 18 | 0 | 0 | MATCH |
 | 0x2001b930 | `NetShutdown` | 24 | 24 | 0 | 0 | MATCH |
@@ -550,7 +559,7 @@ what's behind each non-`MATCH` row below (bolded).
 | 0x2001c5b0 | `g_crc32` | 18 | 18 | 0 | 0 | MATCH |
 | 0x2001c5e0 | `create_challenge` | 22 | 22 | 0 | 0 | MATCH |
 | 0x2001c620 | `value_for_key` | 95 | 95 | 0 | 0 | MATCH |
-| 0x2001c720 | **`get_sockaddrin`** | 73 | 73 | 13 | 1 | **INSN_COUNT_MATCH** |
+| 0x2001c720 | `get_sockaddrin` | 73 | 73 | 0 | 0 | MATCH |
 | 0x2001c7d0 | `GetTeamIndex` | 16 | 16 | 0 | 0 | MATCH |
 | 0x2001c800 | `GetPlayerIndex` | 16 | 16 | 0 | 0 | MATCH |
 | 0x2001c830 | `ServerOpInt` | 35 | 35 | 0 | 0 | MATCH |
@@ -585,7 +594,7 @@ what's behind each non-`MATCH` row below (bolded).
 | 0x2001e040 | `load_config` | 195 | 195 | 0 | 0 | MATCH |
 | 0x2001e290 | `get_next_map` | 107 | 107 | 0 | 0 | MATCH |
 | 0x2001e380 | `print_map_loop` | 19 | 19 | 0 | 0 | MATCH |
-| 0x2001e3c0 | `load_motd` | 151 | 151 | 0 | 1 | MATCH |
+| 0x2001e3c0 | `load_motd` | 151 | 151 | 0 | 0 | MATCH |
 | 0x2001e560 | `MD5Init` | 9 | 9 | 0 | 0 | MATCH |
 | 0x2001e590 | `MD5Update` | 67 | 67 | 0 | 0 | MATCH |
 | 0x2001e640 | `MD5Final` | 42 | 42 | 0 | 0 | MATCH |
@@ -600,7 +609,7 @@ what's behind each non-`MATCH` row below (bolded).
 | 0x2001f1b0 | `HiPrint` | 36 | 36 | 0 | 0 | MATCH |
 | 0x2001f200 | `SendMenu` | 16 | 16 | 0 | 0 | MATCH |
 | 0x2001f240 | `SendStatusBar` | 36 | 36 | 0 | 0 | MATCH |
-| 0x2001f2c0 | **`DisplayMenu`** | 315 | 315 | 6 | 6 | **INSN_COUNT_MATCH** |
+| 0x2001f2c0 | `DisplayMenu` | 315 | 315 | 0 | 0 | MATCH |
 | 0x2001f650 | `CreateQMenu` | 48 | 48 | 0 | 0 | MATCH |
 | 0x2001f6d0 | `AddMenuItem` | 85 | 85 | 0 | 0 | MATCH |
 | 0x2001f7b0 | `FinishMenu` | 22 | 22 | 0 | 0 | MATCH |
@@ -647,7 +656,7 @@ what's behind each non-`MATCH` row below (bolded).
 | 0x20022810 | `MoveClientToIntermission` | 100 | 100 | 0 | 0 | MATCH |
 | 0x20022990 | `BeginIntermission` | 232 | 232 | 0 | 0 | MATCH |
 | 0x20022c90 | `Serverwide_ScoreboardMessage` | 228 | 228 | 0 | 0 | MATCH |
-| 0x20022fb0 | **`Arena_ScoreboardMessage`** | 360 | 360 | 21 | 20 | **INSN_COUNT_MATCH** |
+| 0x20022fb0 | **`Arena_ScoreboardMessage`** | 360 | 360 | 11 | 10 | **INSN_COUNT_MATCH** |
 | 0x20023490 | `Pickup_ScoreboardMessage` | 406 | 406 | 0 | 0 | MATCH |
 | 0x20023a10 | `DeathmatchScoreboardMessage` | 34 | 34 | 0 | 0 | MATCH |
 | 0x20023a80 | `DeathmatchScoreboard` | 22 | 22 | 0 | 0 | MATCH |

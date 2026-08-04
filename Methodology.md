@@ -41,12 +41,25 @@ plausible-looking, internally consistent hypothesis turned out to be simply wron
 was checked against actual compiled code, which is exactly why that discipline is non-negotiable
 rather than a nice-to-have.
 
-## Verifying the result: the matching oracle
+## Verifying the result: the matching oracles
 
 Beyond recovering *what the source says*, this project also verifies *that it compiles to the
 same thing*. That's done by building this reconstructed source with the same, exact original
 compiler and linker used in 1999, at the same target address, and comparing the result against
 the real shipped binary function by function. Where the two disagree, that's a concrete,
 measurable signal that something in the reconstruction is still wrong — not a matter of
-opinion. The full results of that comparison live on the [ASM Matching Audit](ASM-Matching-Audit)
-page.
+opinion.
+
+This is now done **twice, independently**: once against the Windows build with the real 1999
+Visual C++ 6.0 compiler, and once against the Linux build with the real Red Hat Linux 5.2 / GCC
+2.7.2.3 compiler — two unrelated compilers, on two different platforms, compiling the same
+source. A source shape that byte-matches both is far more likely to be what the original author
+actually wrote than one that only satisfies a single compiler's particular habits, which is
+exactly the "checked again against a second, independent binary" discipline above, now realized
+in practice. Of the 720 functions checked against both oracles right now, 703 already match
+both simultaneously; the remainder is exactly where the two disagree, which is itself useful
+signal — two unrelated compilers agreeing that something's still wrong is much stronger evidence
+than either alone.
+
+The full results live on [ASM Matching Audit](ASM-Matching-Audit) (Windows) and
+[ASM Matching Audit — GCC 2.7.2.3](ASM-Matching-Audit-GCC272) (Linux).

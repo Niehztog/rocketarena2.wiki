@@ -28,4 +28,6 @@ and flagged plainly where it doesn't.
 - **[Feature Comparison: This Project vs. openra2](Feature-Comparison-OpenRA2)** — how this
   reconstruction compares to the sibling project that reimplements RA2 from scratch.
 - **[ASM Matching Audit](ASM-Matching-Audit)** — the full function-by-function verification
-  results against the real original binary.
+  results against the real original binary (Windows build).
+- **[ASM Matching Audit — GCC 2.7.2.3](ASM-Matching-Audit-GCC272)** — the same verification
+  against the real Linux build with a completely independent second compiler.

@@ -26,7 +26,10 @@
 ## Verification
 
 - **[ASM Matching Audit](ASM-Matching-Audit)** — The full function-by-function byte-level
-  verification of this reconstruction against the real original binary.
+  verification of this reconstruction against the real original binary (Windows build).
+- **[ASM Matching Audit — GCC 2.7.2.3](ASM-Matching-Audit-GCC272)** — The same verification
+  against the real Linux build, using a completely independent second compiler — including how
+  often the two agree.
 
 ## Comparisons
 
