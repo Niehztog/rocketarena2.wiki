@@ -22,14 +22,14 @@ what's behind each non-`MATCH` row below (bolded).
 
 | Status | Count |
 |---|---:|
-| MATCH | 724 |
-| INSN_COUNT_MATCH | 4 |
-| OUR-4 | 1 |
-| OUR-22 | 1 |
+| MATCH | 725 |
+| INSN_COUNT_MATCH | 3 |
+| OUR-14 | 1 |
+| OUR-21 | 1 |
 | **Total** | **730** |
 
-**724 of 730** functions with a confirmed real address are now byte-identical, up from 722 at
-the last update. Total insn diffs across the 6 remaining non-`MATCH` rows: **354**.
+**725 of 730** functions with a confirmed real address are now byte-identical, up from 724, then
+722, at the two prior updates. Total insn diffs across the 5 remaining non-`MATCH` rows: **258**.
 
 ## Full table
 
@@ -80,7 +80,7 @@ the last update. Total insn diffs across the 6 remaining non-`MATCH` rows: **354
 | 0x20003fe0 | `start_voting` | 98 | 98 | 0 | 0 | MATCH |
 | 0x20004140 | `check_voting` | 108 | 108 | 0 | 0 | MATCH |
 | 0x200042b0 | `set_server_bucket_info` | 129 | 129 | 0 | 0 | MATCH |
-| 0x20004460 | **`arena_think`** | 476 | 472 | 347 | 140 | **OUR-4** |
+| 0x20004460 | **`arena_think`** | 476 | 455 | 473 | 156 | **OUR-21** |
 | 0x20004a70 | `multi_arena_think` | 25 | 25 | 0 | 0 | MATCH |
 | 0x20004ac0 | `arena_init` | 152 | 152 | 0 | 0 | MATCH |
 | 0x20004d10 | `SP_trigger_teleport` | 20 | 20 | 0 | 0 | MATCH |
@@ -535,7 +535,7 @@ the last update. Total insn diffs across the 6 remaining non-`MATCH` rows: **354
 | 0x2001b520 | `GSLogStartup` | 16 | 16 | 0 | 0 | MATCH |
 | 0x2001b570 | `GSLogNewmap` | 19 | 19 | 0 | 0 | MATCH |
 | 0x2001b5c0 | `GSdodeathlog` | 16 | 16 | 0 | 0 | MATCH |
-| 0x2001b5f0 | **`GSLogDeath`** | 218 | 196 | 313 | 128 | **OUR-22** |
+| 0x2001b5f0 | **`GSLogDeath`** | 218 | 204 | 164 | 26 | **OUR-14** |
 | 0x2001b890 | `GSLogEnter` | 18 | 18 | 0 | 0 | MATCH |
 | 0x2001b8e0 | `GSLogExit` | 18 | 18 | 0 | 0 | MATCH |
 | 0x2001b930 | `NetShutdown` | 24 | 24 | 0 | 0 | MATCH |
@@ -656,7 +656,7 @@ the last update. Total insn diffs across the 6 remaining non-`MATCH` rows: **354
 | 0x20022810 | `MoveClientToIntermission` | 100 | 100 | 0 | 0 | MATCH |
 | 0x20022990 | `BeginIntermission` | 232 | 232 | 0 | 0 | MATCH |
 | 0x20022c90 | `Serverwide_ScoreboardMessage` | 228 | 228 | 0 | 0 | MATCH |
-| 0x20022fb0 | **`Arena_ScoreboardMessage`** | 360 | 360 | 11 | 10 | **INSN_COUNT_MATCH** |
+| 0x20022fb0 | `Arena_ScoreboardMessage` | 360 | 360 | 0 | 0 | MATCH |
 | 0x20023490 | `Pickup_ScoreboardMessage` | 406 | 406 | 0 | 0 | MATCH |
 | 0x20023a10 | `DeathmatchScoreboardMessage` | 34 | 34 | 0 | 0 | MATCH |
 | 0x20023a80 | `DeathmatchScoreboard` | 22 | 22 | 0 | 0 | MATCH |

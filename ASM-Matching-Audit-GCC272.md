@@ -17,10 +17,10 @@ Of the 720 functions with a confirmed row in **both** audits:
 
 | | Count |
 |---|---:|
-| Byte-identical in both builds — corroborated twice | **703** |
-| Byte-identical in the Windows build only | 11 |
-| Byte-identical in the Linux build only | 3 |
-| Byte-identical in neither | 3 |
+| Byte-identical in both builds — corroborated twice | **708** |
+| Byte-identical in the Windows build only | 7 |
+| Byte-identical in the Linux build only | 4 |
+| Byte-identical in neither | 1 |
 | **Total functions checked by both oracles** | **720** |
 
 A source shape that byte-matches both compilers is far more likely to be exactly what the
@@ -35,17 +35,16 @@ that something here is still wrong.
 
 | Status | Count |
 |---|---:|
-| MATCH | 836 |
-| INSN_COUNT_MATCH | 6 |
-| OUR+1 | 1 |
-| OUR+2 | 1 |
+| MATCH | 842 |
+| INSN_COUNT_MATCH | 1 |
+| OUR+1 | 2 |
 | OUR+3 | 2 |
-| OUR+4 | 1 |
 | OUR+6 | 1 |
-| OUR-2 | 2 |
+| OUR-1 | 2 |
 | **Total** | **850** |
 
-Total insn diffs across the 14 non-`MATCH` rows: **883**.
+**842 of 850** functions are now byte-identical, up from 836 at the last update. Total insn
+diffs across the 8 remaining non-`MATCH` rows: **526**.
 
 ## Full table
 
@@ -80,7 +79,7 @@ file the function lives in, included because this audit's wider coverage spans m
 | 0x0001ed04 | `player_pain` | `p_client.c` | 1 | 1 | 0 | 0 | MATCH |
 | 0x0001ed08 | `IsFemale` | `p_client.c` | 22 | 22 | 0 | 0 | MATCH |
 | 0x0001ed40 | `IsNeutral` | `p_client.c` | 26 | 26 | 0 | 0 | MATCH |
-| 0x0001ed80 | **`ClientObituary`** | `p_client.c` | 555 | 555 | 52 | 20 | **INSN_COUNT_MATCH** |
+| 0x0001ed80 | `ClientObituary` | `p_client.c` | 555 | 555 | 0 | 0 | MATCH |
 | 0x0001f4ec | `TossClientWeapon` | `p_client.c` | 109 | 109 | 0 | 0 | MATCH |
 | 0x0001f678 | `LookAtKiller` | `p_client.c` | 105 | 105 | 0 | 0 | MATCH |
 | 0x0001f7b8 | `player_die` | `p_client.c` | 224 | 224 | 0 | 0 | MATCH |
@@ -99,7 +98,7 @@ file the function lives in, included because this audit's wider coverage spans m
 | 0x000204fc | `CopyToBodyQue` | `p_client.c` | 101 | 101 | 0 | 0 | MATCH |
 | 0x000206ac | `respawn` | `p_client.c` | 42 | 42 | 0 | 0 | MATCH |
 | 0x00020730 | `spectator_respawn` | `p_client.c` | 188 | 188 | 0 | 0 | MATCH |
-| 0x0002098c | **`PutClientInServer`** | `p_client.c` | 421 | 419 | 74 | 6 | **OUR-2** |
+| 0x0002098c | `PutClientInServer` | `p_client.c` | 421 | 421 | 0 | 0 | MATCH |
 | 0x000210d0 | `ClientBeginDeathmatch` | `p_client.c` | 96 | 96 | 0 | 0 | MATCH |
 | 0x00021248 | `ClientBegin` | `p_client.c` | 164 | 164 | 0 | 0 | MATCH |
 | 0x000214ac | `ClientUserinfoChanged` | `p_client.c` | 247 | 247 | 0 | 0 | MATCH |
@@ -534,9 +533,9 @@ file the function lives in, included because this audit's wider coverage spans m
 | 0x0003e2c4 | `fire_bfg` | `g_weapon.c` | 168 | 168 | 0 | 0 | MATCH |
 | 0x0003e560 | `Grenade_Touch` | `g_weapon.c` | 67 | 67 | 0 | 0 | MATCH |
 | 0x0003e640 | `MoveClientToIntermission` | `p_hud.c` | 139 | 139 | 0 | 0 | MATCH |
-| 0x0003e850 | **`BeginIntermission`** | `p_hud.c` | 364 | 364 | 42 | 54 | **INSN_COUNT_MATCH** |
+| 0x0003e850 | `BeginIntermission` | `p_hud.c` | 364 | 364 | 0 | 0 | MATCH |
 | 0x0003ed20 | `Serverwide_ScoreboardMessage` | `p_hud.c` | 288 | 288 | 0 | 0 | MATCH |
-| 0x0003f158 | **`Arena_ScoreboardMessage`** | `p_hud.c` | 518 | 520 | 577 | 28 | **OUR+2** |
+| 0x0003f158 | **`Arena_ScoreboardMessage`** | `p_hud.c` | 518 | 519 | 3312 | 27 | **OUR+1** |
 | 0x0003f970 | `Pickup_ScoreboardMessage` | `p_hud.c` | 515 | 515 | 0 | 0 | MATCH |
 | 0x00040154 | `DeathmatchScoreboardMessage` | `p_hud.c` | 30 | 30 | 0 | 0 | MATCH |
 | 0x000401c0 | `DeathmatchScoreboard` | `p_hud.c` | 39 | 39 | 0 | 0 | MATCH |
@@ -668,7 +667,7 @@ file the function lives in, included because this audit's wider coverage spans m
 | 0x0004880c | `SelectFarthestArenaSpawnPoint` | `arena.c` | 100 | 100 | 0 | 0 | MATCH |
 | 0x00048908 | `track_SetStats` | `arena.c` | 33 | 33 | 0 | 0 | MATCH |
 | 0x00048974 | `eyecam_think` | `arena.c` | 209 | 209 | 0 | 0 | MATCH |
-| 0x00048c74 | **`track_think`** | `arena.c` | 219 | 217 | 1136 | 136 | **OUR-2** |
+| 0x00048c74 | `track_think` | `arena.c` | 219 | 219 | 0 | 0 | MATCH |
 | 0x00048fbc | `track_change` | `arena.c` | 133 | 133 | 0 | 0 | MATCH |
 | 0x0004917c | `track_next` | `arena.c` | 6 | 6 | 0 | 0 | MATCH |
 | 0x0004918c | `track_prev` | `arena.c` | 6 | 6 | 0 | 0 | MATCH |
@@ -698,10 +697,10 @@ file the function lives in, included because this audit's wider coverage spans m
 | 0x0004af28 | `CTFSetIDView` | `arena.c` | 68 | 68 | 0 | 0 | MATCH |
 | 0x0004b008 | **`UpdateStatusBars`** | `arena.c` | 371 | 372 | 680 | 317 | **OUR+1** |
 | 0x0004b4fc | `check_telefrag` | `arena.c` | 119 | 119 | 0 | 0 | MATCH |
-| 0x0004b6b0 | **`start_voting`** | `arena.c` | 105 | 105 | 99 | 10 | **INSN_COUNT_MATCH** |
+| 0x0004b6b0 | `start_voting` | `arena.c` | 105 | 105 | 0 | 0 | MATCH |
 | 0x0004b82c | `check_voting` | `arena.c` | 123 | 123 | 0 | 0 | MATCH |
 | 0x0004b9c4 | `set_server_bucket_info` | `arena.c` | 158 | 158 | 0 | 0 | MATCH |
-| 0x0004bba8 | **`arena_think`** | `arena.c` | 731 | 735 | 1409 | 80 | **OUR+4** |
+| 0x0004bba8 | **`arena_think`** | `arena.c` | 731 | 730 | 1784 | 3 | **OUR-1** |
 | 0x0004c4e8 | `multi_arena_think` | `arena.c` | 27 | 27 | 0 | 0 | MATCH |
 | 0x0004c534 | `arena_init` | `arena.c` | 169 | 169 | 0 | 0 | MATCH |
 | 0x0004c7e0 | `SP_trigger_teleport` | `arena.c` | 18 | 18 | 0 | 0 | MATCH |
@@ -741,7 +740,7 @@ file the function lives in, included because this audit's wider coverage spans m
 | 0x00050dd8 | `HiPrint` | `menu.c` | 52 | 52 | 0 | 0 | MATCH |
 | 0x00050e3c | `SendMenu` | `menu.c` | 20 | 20 | 0 | 0 | MATCH |
 | 0x00050e74 | `SendStatusBar` | `menu.c` | 52 | 52 | 0 | 0 | MATCH |
-| 0x00050f14 | **`DisplayMenu`** | `menu.c` | 499 | 499 | 1676 | 44 | **INSN_COUNT_MATCH** |
+| 0x00050f14 | `DisplayMenu` | `menu.c` | 499 | 499 | 0 | 0 | MATCH |
 | 0x00051564 | `DisplaySimpMenu` | `menu.c` | 173 | 173 | 0 | 0 | MATCH |
 | 0x00051730 | `CreateQMenu` | `menu.c` | 40 | 40 | 0 | 0 | MATCH |
 | 0x00051798 | `AddMenuItem` | `menu.c` | 77 | 77 | 0 | 0 | MATCH |
@@ -857,7 +856,7 @@ file the function lives in, included because this audit's wider coverage spans m
 | 0x000563ac | `DoSet` | `gbucket.c` | 51 | 51 | 0 | 0 | MATCH |
 | 0x0005642c | `DoGet` | `gbucket.c` | 13 | 13 | 0 | 0 | MATCH |
 | 0x00056448 | `DoFind` | `gbucket.c` | 23 | 23 | 0 | 0 | MATCH |
-| 0x00056494 | **`BucketHash`** | `gbucket.c` | 52 | 52 | 41 | 12 | **INSN_COUNT_MATCH** |
+| 0x00056494 | **`BucketHash`** | `gbucket.c` | 52 | 51 | 131 | 3 | **OUR-1** |
 | 0x00056510 | `BucketCompare` | `gbucket.c` | 9 | 9 | 0 | 0 | MATCH |
 | 0x00056528 | `BucketFree` | `gbucket.c` | 16 | 16 | 0 | 0 | MATCH |
 | 0x00056550 | `GenerateAuth` | `gstats.c` | 67 | 67 | 0 | 0 | MATCH |
